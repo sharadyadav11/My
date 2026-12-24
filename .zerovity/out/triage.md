@@ -2,7 +2,7 @@
 
 ## Summary
 
-The requester needs a page that visibly shows the exact text "Hello Zerovity". The repository is a minimal Spring Boot command-line application, not yet a web application.
+The requester needs a standalone HTML file that displays the exact text "Hello Zerovity".
 
 ## Evidence
 
@@ -11,18 +11,19 @@ The requester needs a page that visibly shows the exact text "Hello Zerovity". T
 - `src/main/java/com/example/helloworld/HelloWorldApplication.java`: starts Spring Boot and prints "Hello, World!" to the console; it contains no HTML or web route.
 - `pom.xml`: uses `spring-boot-starter` and test dependencies, with no web/template dependency.
 - `src/test/java/com/example/helloworld/HelloWorldApplicationTests.java`: only checks that the Spring context loads.
+- User clarification: the requested page should be a standalone HTML file.
 
-No existing HTML, static resource, controller, linked ticket, or additional acceptance criteria were found.
+No existing HTML file or additional acceptance criteria were found.
 
 ## Complexity and risk
 
-- **Complexity: S** — A small page and, if web delivery is selected, a minimal static-resource setup.
+- **Complexity: S** — A single static HTML file with no application integration.
 - **Risk: low** — No authentication, personal data, regulated records, migration, money, or public API behavior is involved.
 
 ## Gaps
 
-The implementation approach is not specified. It is unclear whether the deliverable should be an independently openable HTML file or a page served by the existing Spring Boot application at a route such as `/`.
+None. The output format and visible text are specified.
 
 ## Recommendation
 
-Stop for the delivery-mechanism decision, then create a short spec and implementation. `skipSpec` should remain false because a spec is needed to settle that developer-facing choice.
+Proceed directly to implementation with a standalone HTML file. A separate spec can be skipped because the change is small, low-risk, and has no remaining gaps.
