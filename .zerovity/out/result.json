@@ -1,0 +1,63 @@
+{
+  "status": "needs_input",
+  "summary": "The repository is a Spring Boot command-line sample with no HTML or web route. The only remaining blocking choice is whether the page should be a standalone HTML file or served by Spring Boot.",
+  "questions": [
+    {
+      "id": "html-delivery",
+      "text": "Should the page be a standalone index.html file that can be opened directly, or should it be served from the existing Spring Boot application at /?",
+      "options": [
+        "Standalone index.html",
+        "Spring Boot static page at /"
+      ],
+      "why": "This determines the file location, dependencies, and implementation shape.",
+      "kind": "decision"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".zerovity/out/triage.md",
+      "type": "triage"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "repository_search",
+      "note": "Searched repository content and file lists for HTML, static resources, web routes, and Hello Zerovity; none exist."
+    },
+    {
+      "type": "file",
+      "note": "README.md describes a command-line application; HelloWorldApplication.java prints to the console; pom.xml lacks Spring web dependencies."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "sharadyadav11/My",
+      "changed": true,
+      "validation": "skipped",
+      "note": "Intent artifacts only; no production code or tests changed."
+    }
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "pnpm test",
+        "reason": "The repository is Maven-based and this phase does not change production code."
+      }
+    ]
+  },
+  "recommendation": "revise",
+  "findings": [],
+  "triage": {
+    "complexity": "S",
+    "risk": "low",
+    "skipSpec": false
+  },
+  "pathsTouched": [
+    "src/main/resources/static/index.html",
+    "pom.xml",
+    "src/test/java/com/example/helloworld/HelloWorldApplicationTests.java"
+  ],
+  "tasks": [],
+  "candidateScore": []
+}
