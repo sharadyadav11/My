@@ -1,50 +1,67 @@
 {
-  "status": "done",
-  "summary": "The requester clarified that the page should be a standalone HTML file. The repository has no existing HTML, and the request has no remaining implementation gaps.",
-  "questions": [],
+  "status": "needs_input",
+  "summary": "I read CONTEXT.md and searched the repository, but the approved spec at docs/specs/ZF-3.md is missing. Implementation is stopped so no acceptance criterion is guessed or marked passed.",
+  "questions": [
+    {
+      "id": "zf-3-approved-spec",
+      "text": "Please provide or restore the approved spec at docs/specs/ZF-3.md.",
+      "why": "The spec is the required source of truth for the HTML file location, test style, and acceptance criteria.",
+      "kind": "context_request"
+    }
+  ],
   "artifacts": [
     {
-      "path": ".zerovity/out/triage.md",
-      "type": "triage"
+      "path": ".zerovity/out/evidence.md",
+      "type": "evidence"
+    },
+    {
+      "path": ".zerovity/out/validation.log",
+      "type": "validation_log"
     }
   ],
   "evidence": [
     {
-      "type": "file",
-      "note": "README.md and HelloWorldApplication.java show a command-line Spring Boot app; pom.xml has no web/template dependency; the existing test only checks application context startup."
-    },
-    {
-      "type": "user_clarification",
-      "note": "The requested HTML page should be standalone."
+      "type": "spec_check",
+      "command": "test -f docs/specs/ZF-3.md",
+      "exitCode": 1,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Approved spec file is missing."
     }
   ],
   "repos": [
     {
       "repo": "sharadyadav11/My",
-      "changed": true,
+      "changed": false,
       "validation": "skipped",
-      "note": "INTENT artifacts updated; production code is unchanged."
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Implementation and tests are blocked until the approved spec is available."
     }
   ],
   "testCoverage": {
     "run": [],
     "skipped": [
       {
-        "test": "mvn test",
-        "reason": "No production code was changed during INTENT."
+        "test": "ZF-3 acceptance criteria",
+        "reason": "The approved spec, including traceability, is missing."
       }
     ]
   },
-  "recommendation": "accept",
-  "findings": [],
+  "recommendation": "revise",
+  "findings": [
+    {
+      "severity": "high",
+      "file": "docs/specs/ZF-3.md",
+      "text": "The approved spec required for BUILD is missing."
+    }
+  ],
   "triage": {
     "complexity": "S",
     "risk": "low",
-    "skipSpec": true
+    "skipSpec": false
   },
   "pathsTouched": [
-    "index.html"
-  ],
-  "tasks": [],
-  "candidateScore": []
+    ".zerovity/out/evidence.md",
+    ".zerovity/out/validation.log",
+    ".zerovity/out/result.json"
+  ]
 }
