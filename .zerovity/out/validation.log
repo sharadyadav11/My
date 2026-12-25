@@ -17,3 +17,11 @@ Revision loop 2 finding:
 - No browser executable was found in the environment.
 - No approved spec narrowing AC-004 was found.
 - Implementation and tests are paused pending a decision.
+
+Approved answer:
+- Standards-based compatibility only.
+
+Post-answer validation attempt:
+- mvn -q test
+- exit code: 1
+- Result: blocked by environment approval restriction
