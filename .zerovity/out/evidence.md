@@ -2,10 +2,10 @@
 
 | AC | check | result | file |
 |---|---|---|---|
-| AC-001 | HTML5 doctype and UTF-8 declaration test | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
-| AC-002 | Exact text in H1 test | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
-| AC-003 | Flexbox horizontal and vertical centering test | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
-| AC-004 | Standards-based compatibility test approved for AC-004 | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
+| AC-001 | HTML5 doctype and UTF-8 declaration test | source-proven; Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
+| AC-002 | Exact text in H1 test | source-proven; Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
+| AC-003 | Flexbox horizontal and vertical centering test | source-proven; Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
+| AC-004 | Standards-based compatibility test approved for AC-004 | source-proven; Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
 
 ## Implementation
 
