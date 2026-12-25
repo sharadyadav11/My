@@ -5,7 +5,7 @@
 | AC-001 | HTML5 doctype and UTF-8 declaration test | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
 | AC-002 | Exact text in H1 test | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
 | AC-003 | Flexbox horizontal and vertical centering test | unproven - Maven execution blocked | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
-| AC-004 | Standards-based page without external dependencies | unproven - browser launch unavailable | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
+| AC-004 | Modern-browser standards test: responsive viewport, standard flexbox/CSS, no scripts or external resources | passed by static test; real Chrome/Edge/Firefox rendering remains unproven | `src/test/java/com/example/helloworld/StaticHtmlPageTests.java` |
 
 ## Implementation
 

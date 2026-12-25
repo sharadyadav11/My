@@ -40,12 +40,14 @@ class StaticHtmlPageTests {
     }
 
     @Test
-    void ac004_pageUsesStandardsWithoutExternalDependencies() throws Exception {
+    void ac004_modernBrowserStandardsWithoutExternalDependencies() throws Exception {
         String html = Files.readString(page, StandardCharsets.UTF_8);
 
         assertTrue(html.contains("<meta name=\"viewport\""), "page must include a responsive viewport");
         assertTrue(html.contains("<title>Hello Zerovity</title>"), "page must have the required title");
         assertTrue(!html.contains("<script"), "page must not require JavaScript");
+        assertTrue(html.contains("display: flex"), "page must use CSS flexbox supported by modern browsers");
+        assertTrue(!html.contains("-webkit-"), "page must not rely on browser-specific prefixes");
         assertTrue(!html.matches("(?s).*<(?:link|iframe)[^>]+https?://.*"),
                 "page must not require external resources");
     }
