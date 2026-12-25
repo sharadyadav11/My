@@ -1,0 +1,11 @@
+Repository test command: mvn test (source: README.md)
+
+Validation commands
+- mvn test
+- mvn -q test
+- mvn -q -Dtest=StaticHtmlPageTests test
+
+All Maven and direct shell checks were blocked by the execution environment:
+"Permission denied because no interactive user response was available."
+
+Static implementation checks could not be executed and remain unproven.
