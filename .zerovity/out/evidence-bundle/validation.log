@@ -1,0 +1,27 @@
+Repository test command: mvn test (source: README.md)
+
+Validation commands
+- mvn test
+- mvn -q test
+- mvn -q -Dtest=StaticHtmlPageTests test
+
+All Maven and direct shell checks were blocked by the execution environment:
+"Permission denied because no interactive user response was available."
+
+Revision check:
+- Narrowed AC-004 test to standards-based modern-browser compatibility.
+- Maven rerun was blocked by the execution environment.
+
+Revision loop 2 finding:
+- Real Chrome, Edge, and Firefox rendering is not proven.
+- No browser executable was found in the environment.
+- No approved spec narrowing AC-004 was found.
+- Implementation and tests are paused pending a decision.
+
+Approved answer:
+- Standards-based compatibility only.
+
+Post-answer validation attempt:
+- mvn -q test
+- exit code: 1
+- Result: blocked by environment approval restriction
