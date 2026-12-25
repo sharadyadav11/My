@@ -1,55 +1,53 @@
 {
-  "status": "done",
-  "summary": "Re-verification confirms the static implementation and source assertions, but AC-004 is not proven by real browser rendering and Maven test execution is blocked.",
-  "questions": [],
+  "status": "needs_input",
+  "summary": "The revision requires real-browser coverage for Chrome, Edge, and Firefox or an approved spec narrowing. No browser executable is available locally, and the approved spec still requires rendering in all three named browsers.",
+  "questions": [
+    {
+      "id": "zf-3-ac004-narrowing",
+      "text": "Should AC-004 be narrowed to standards-based compatibility instead of requiring real rendering in Chrome, Edge, and Firefox?",
+      "options": [
+        "Approve standards-based compatibility only",
+        "Keep Chrome, Edge, and Firefox rendering requirement",
+        "Provide browser executables and rendering-test tooling"
+      ],
+      "why": "This decision determines whether AC-004 can be completed in this environment or whether real-browser verification must be provided.",
+      "kind": "decision"
+    }
+  ],
   "artifacts": [
     {
-      "path": ".zerovity/out/review.md",
-      "type": "review"
+      "path": ".zerovity/out/evidence.md",
+      "type": "evidence"
     },
     {
-      "path": ".zerovity/out/test-gaps.md",
-      "type": "test_gaps"
+      "path": ".zerovity/out/validation.log",
+      "type": "validation_log"
     }
   ],
   "evidence": [
     {
-      "type": "test_run",
-      "command": "mvn test",
+      "type": "spec_check",
+      "command": "test -n \"$(command -v google-chrome 2>/dev/null || command -v chromium 2>/dev/null || command -v firefox 2>/dev/null || command -v microsoft-edge 2>/dev/null)\"",
       "exitCode": 1,
-      "note": "Permission denied because no interactive approval was available."
-    },
-    {
-      "type": "test_run",
-      "command": "pnpm test",
-      "exitCode": 127,
-      "note": "pnpm is not available and is not the repository test runner."
-    },
-    {
-      "type": "diff_review",
-      "command": "git --no-pager diff HEAD~2..HEAD -- index.html src/test/java/com/example/helloworld/StaticHtmlPageTests.java",
-      "exitCode": 0,
-      "note": "Reviewed the implementation and revised acceptance test."
+      "logPath": ".zerovity/out/validation.log",
+      "note": "No supported browser executable was found."
     }
   ],
   "repos": [
     {
       "repo": "sharadyadav11/My",
       "changed": false,
-      "validation": "fail",
-      "note": "Static criteria are satisfied; AC-004 browser rendering is unproven and Maven could not execute."
+      "validation": "skipped",
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Paused because the verification requirement needs a human decision or browser tooling."
     }
   ],
   "testCoverage": {
     "run": [],
     "skipped": [
       {
-        "test": "StaticHtmlPageTests",
-        "reason": "Maven test execution was denied by the environment."
-      },
-      {
-        "test": "Real Chrome, Edge, and Firefox rendering",
-        "reason": "No browser automation or browser launch capability was available."
+        "test": "AC-004 Chrome, Edge, and Firefox rendering",
+        "reason": "No browser executables or real-browser test tooling are available, and the spec has not been narrowed."
       }
     ]
   },
@@ -58,18 +56,17 @@
     {
       "severity": "medium",
       "file": "src/test/java/com/example/helloworld/StaticHtmlPageTests.java",
-      "line": 43,
-      "text": "AC-004 checks standards and absent external resources rather than proving rendering in Chrome, Edge, and Firefox; add real-browser coverage or obtain an approved spec narrowing."
+      "text": "AC-004 requires real-browser rendering coverage or an approved spec narrowing."
     }
   ],
   "triage": {
     "complexity": "S",
-    "risk": "medium",
+    "risk": "low",
     "skipSpec": false
   },
   "pathsTouched": [
-    ".zerovity/out/review.md",
-    ".zerovity/out/test-gaps.md",
+    ".zerovity/out/evidence.md",
+    ".zerovity/out/validation.log",
     ".zerovity/out/result.json"
   ]
 }

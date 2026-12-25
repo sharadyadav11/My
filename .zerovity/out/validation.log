@@ -11,3 +11,9 @@ All Maven and direct shell checks were blocked by the execution environment:
 Revision check:
 - Narrowed AC-004 test to standards-based modern-browser compatibility.
 - Maven rerun was blocked by the execution environment.
+
+Revision loop 2 finding:
+- Real Chrome, Edge, and Firefox rendering is not proven.
+- No browser executable was found in the environment.
+- No approved spec narrowing AC-004 was found.
+- Implementation and tests are paused pending a decision.
