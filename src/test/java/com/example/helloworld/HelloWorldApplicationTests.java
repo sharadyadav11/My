@@ -10,6 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -44,5 +45,13 @@ class HelloWorldApplicationTests {
         mockMvc.perform(post("/api/hello"))
                 .andExpect(result ->
                         assertThat(result.getResponse().getStatus()).isNotEqualTo(200));
+    }
+
+    @Test
+    void helloEndpointReturnsJsonGreeting() throws Exception {
+        mockMvc.perform(get("/api/hello"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType("application/json"))
+                .andExpect(content().json("{\"message\":\"Hello, World!\"}", true));
     }
 }
