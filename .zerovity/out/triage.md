@@ -1,10 +1,11 @@
 # Triage: Create Endpoint to Submit Personal Details
 
 ## Summary
-The request asks for a backend endpoint that accepts personal details, but the Jira body is empty and provides no endpoint contract or business rules.
+The request asks for a backend endpoint that accepts personal details. A ticket update was reported, but `.zerovity/context/CONTEXT.md` still shows an empty Jira ticket block and no answer or attachment to the prior questions.
 
 ## Evidence
 - `.zerovity/context/CONTEXT.md`: ticket SCRUM-11 has the title “Create Endpoint to Submit Personal Details” but an empty ticket block.
+- `.zerovity/context/CONTEXT.md`: the question history confirms no question has been answered and no linked attachment has been provided after the ticket-update notification.
 - `src/main/java/com/example/helloworld/HelloWorldApplication.java`: Spring Boot application is currently a command-line runner; no REST controller or web endpoint exists.
 - `pom.xml`: includes `spring-boot-starter` and test support, but not `spring-boot-starter-web`; no persistence dependency is present.
 - `src/test/java/com/example/helloworld/HelloWorldApplicationTests.java`: only a context-load test exists.
