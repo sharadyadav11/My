@@ -1,6 +1,6 @@
-# Java Spring Boot Hello World
+# Personal Details Submission API
 
-A minimal Spring Boot command-line application that prints `Hello, World!` when it starts.
+A Spring Boot REST API that validates and persists personal details in H2.
 
 ## Requirements
 
@@ -15,4 +15,10 @@ From this directory, run:
 mvn spring-boot:run
 ```
 
-The application prints `Hello, World!` and exits. Run the tests with `mvn test`.
+POST personal details to `http://localhost:8080/api/v1/personal-details`.
+
+- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI: `http://localhost:8080/v3/api-docs`
+- H2 console: `http://localhost:8080/h2-console`
+
+Run the tests with `mvn test` and build with `mvn package`.
