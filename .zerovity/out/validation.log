@@ -1,0 +1,16 @@
+Repository commands discovered:
+- pom.xml: mvn test
+- pom.xml: mvn package
+- CONTEXT.md / factory coding standards: pnpm test (not applicable: Java Maven repository)
+
+Attempt: mvn -v
+Exit code: denied
+Duration: not available
+Output: Permission denied because no interactive user response was available.
+
+Attempt: mvn -q -Dtest=PersonalDetailsControllerTest test
+Exit code: denied
+Duration: not available
+Output: Permission denied because no interactive user response was available.
+
+No Maven build or test output could be collected because process execution was denied.

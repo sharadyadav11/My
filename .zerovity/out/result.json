@@ -1,0 +1,108 @@
+{
+  "status": "blocked",
+  "summary": "Implemented the approved personal-details API and test suite, but Maven validation could not run because the environment denied Maven process execution.",
+  "questions": [],
+  "artifacts": [
+    {"path": ".zerovity/out/evidence.md", "type": "evidence"},
+    {"path": ".zerovity/out/validation.log", "type": "validation_log"}
+  ],
+  "evidence": [
+    {
+      "type": "test_run",
+      "command": "mvn -q -Dtest=PersonalDetailsControllerTest test",
+      "exitCode": -1,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Denied by environment before Maven started"
+    },
+    {
+      "type": "test_run",
+      "command": "mvn test",
+      "exitCode": -1,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Could not run because process execution was denied"
+    },
+    {
+      "type": "test_run",
+      "command": "mvn package",
+      "exitCode": -1,
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Could not run because process execution was denied"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "sharadyadav11/My",
+      "changed": true,
+      "validation": "fail",
+      "logPath": ".zerovity/out/validation.log",
+      "note": "Maven process execution was denied"
+    }
+  ],
+  "testCoverage": {
+    "run": [],
+    "skipped": [
+      {
+        "test": "Controller, service, repository, context, and H2 integration tests",
+        "reason": "Maven process execution was denied"
+      }
+    ]
+  },
+  "recommendation": "revise",
+  "findings": [
+    {
+      "severity": "high",
+      "text": "No Maven test/build evidence could be collected because process execution was denied by the environment."
+    },
+    {
+      "severity": "low",
+      "text": "Code graph tooling was not exposed in this session, so symbol impact was verified with direct repository file and diff inspection."
+    }
+  ],
+  "triage": {"complexity": "M", "risk": "medium", "skipSpec": false},
+  "pathsTouched": [
+    "pom.xml",
+    "README.md",
+    "src/main/java/com/example/personaldetails",
+    "src/main/resources/application.yml",
+    "src/test/java/com/example/personaldetails"
+  ],
+  "tasks": [
+    {
+      "id": "zf5-api-validation",
+      "title": "Create the web API, validation, error handling, and Swagger configuration",
+      "paths": [
+        "pom.xml",
+        "src/main/java/com/example/personaldetails/controller",
+        "src/main/java/com/example/personaldetails/model",
+        "src/main/java/com/example/personaldetails/exception",
+        "src/main/java/com/example/personaldetails/config",
+        "src/test/java/com/example/personaldetails/controller"
+      ]
+    },
+    {
+      "id": "zf5-persistence",
+      "title": "Create JPA persistence, H2 configuration, repository, service, and tests",
+      "paths": [
+        "src/main/resources/application.yml",
+        "src/main/java/com/example/personaldetails/entity",
+        "src/main/java/com/example/personaldetails/repository",
+        "src/main/java/com/example/personaldetails/service",
+        "src/test/java/com/example/personaldetails/service",
+        "src/test/java/com/example/personaldetails/repository"
+      ]
+    },
+    {
+      "id": "zf5-integration-entrypoint",
+      "title": "Convert the entry point and add H2 integration coverage",
+      "paths": [
+        "src/main/java/com/example/personaldetails/PersonalDetailsApplication.java",
+        "src/test/java/com/example/personaldetails"
+      ]
+    }
+  ],
+  "guardrails": {
+    "ran": false,
+    "findings": [],
+    "unavailable": "Repository validation tools could not execute Maven"
+  }
+}
