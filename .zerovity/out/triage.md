@@ -1,27 +1,23 @@
 # Triage: Create Endpoint to Submit Personal Details
 
 ## Summary
-The request asks for a backend endpoint that accepts personal details. A ticket update was reported, but `.zerovity/context/CONTEXT.md` still shows an empty Jira ticket block and no answer or attachment to the prior questions.
+SCRUM-11 asks for a Java 21 Spring Boot REST API that accepts, validates, and stores personal details through `POST /api/v1/personal-details`, with H2 persistence and Swagger documentation.
 
 ## Evidence
-- `.zerovity/context/CONTEXT.md`: ticket SCRUM-11 has the title “Create Endpoint to Submit Personal Details” but an empty ticket block.
-- `.zerovity/context/CONTEXT.md`: the question history confirms no question has been answered and no linked attachment has been provided after the ticket-update notification.
-- `src/main/java/com/example/helloworld/HelloWorldApplication.java`: Spring Boot application is currently a command-line runner; no REST controller or web endpoint exists.
-- `pom.xml`: includes `spring-boot-starter` and test support, but not `spring-boot-starter-web`; no persistence dependency is present.
-- `src/test/java/com/example/helloworld/HelloWorldApplicationTests.java`: only a context-load test exists.
-- `README.md`: describes a Hello World command-line application.
-- Linked Jira URL: `.zerovity/context/CONTEXT.md`; external access was unavailable because this environment requires interactive authentication.
-- Repository searches found no existing endpoint, personal-details model, submission workflow, or controller/test pattern.
+- `.zerovity/context/CONTEXT.md`: answered specification defines fields, validation, HTTP contract, architecture, dependencies, H2, Swagger, testing, and acceptance criteria.
+- `src/main/java/com/example/helloworld/HelloWorldApplication.java`: existing application is only a `CommandLineRunner`; it has no REST controller or web endpoint.
+- `pom.xml`: Java 21 and test support are present, but web, JPA, validation, H2, and Springdoc dependencies are absent.
+- `src/test/java/com/example/helloworld/HelloWorldApplicationTests.java`: repository has only a context-load test.
+- `README.md`: describes the project as a Hello World command-line sample.
+- Repository searches found no existing controller, entity, repository, service, personal-details model, or Swagger configuration.
+- The code-graph tool was unavailable; repository file/search evidence was used instead.
 
 ## Complexity and risk
-- **Complexity: M.** It requires changing the application into a web application and defining a new API contract, validation, tests, and likely persistence behavior across several modules.
-- **Risk: high.** The endpoint would accept personal data and may expose an unauthenticated public API if authentication and authorization are not specified.
+- **Complexity: M.** The ticket spans several application layers, a new API contract, H2/JPA persistence, Swagger, validation, exception handling, and multiple test suites.
+- **Risk: high.** It adds a public API that handles personal data and explicitly permits unauthenticated access; H2 is also in-memory and local-development-only.
 
 ## Gaps
-1. What exact personal-detail fields and validation rules must the endpoint accept?
-2. What is the HTTP route, method, success status, and response body?
-3. Is authentication/authorization required, and who may submit or retrieve the details?
-4. Must details be persisted, and if so where and with what duplicate/update behavior and retention/privacy rules?
+No unresolved implementation gaps remain. The specification provides the request/response shape, field rules, route, status codes, persistence, security choice, dependencies, test scope, and out-of-scope features.
 
 ## Recommendation
-**Revise / needs input.** Do not implement or infer a contract. A specification is needed before development, and the ticket should include field definitions, endpoint shape, security, persistence, and acceptance examples.
+**Accept for implementation.** Complexity is M and risk is high, so `skipSpec` remains false; the ticket is sufficiently specified for the SPEC and BUILD phases.
